@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Secure Connect Chat</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 30px auto; padding: 0 12px; }
+    input, button { padding: 8px; margin: 4px 0; }
+    #log { border: 1px solid #ccc; height: 280px; overflow-y: auto; padding: 8px; margin: 10px 0; }
+    .sys { color: #888; font-style: italic; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h2>Secure Connect Chat</h2>
+
+  <div id="login">
+    <input id="email" placeholder="email" /><br />
+    <input id="password" type="password" placeholder="password" /><br />
+    <button id="loginBtn">Login &amp; Connect</button>
+    <p id="err" style="color:red"></p>
+  </div>
+
+  <div id="chat" class="hidden">
+    <div>
+      <input id="room" placeholder="room (default: general)" />
+      <button id="joinBtn">Join room</button>
+    </div>
+    <div id="log"></div>
+    <input id="msg" placeholder="Type a message" style="width:70%" />
+    <button id="sendBtn">Send</button>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let socket, currentRoom = 'general';
+
+    const addLine = (text, cls) => {
+      const d = document.createElement('div');
+      d.textContent = text;
+      if (cls) d.className = cls;
+      $('log').appendChild(d);
+      $('log').scrollTop = $('log').scrollHeight;
+    };
+
+    $('loginBtn').onclick = async () => {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: $('email').value, password: $('password').value }),
+      });
+      const data = await res.json();
+      if (!res.ok) { $('err').textContent = data.message; return; }
+
+      $('login').classList.add('hidden');
+      $('chat').classList.remove('hidden');
+
+      socket = io({ auth: { token: data.token } });
+      socket.on('connect_error', (e) => addLine('Connection error: ' + e.message, 'sys'));
+      socket.on('joined', (r) => { currentRoom = r; addLine('You joined room: ' + r, 'sys'); });
+      socket.on('system', (t) => addLine(t, 'sys'));
+      socket.on('message', (m) => addLine(`[${m.room}] ${m.username}: ${m.message}`));
+    };
+
+    $('joinBtn').onclick = () => { if ($('room').value.trim()) socket.emit('joinRoom', $('room').value); };
+    const send = () => {
+      if (!$('msg').value.trim()) return;
+      socket.emit('chatMessage', { room: currentRoom, message: $('msg').value });
+      $('msg').value = '';
+    };
+    $('sendBtn').onclick = send;
+    $('msg').addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+  </script>
+</body>
+</html>
