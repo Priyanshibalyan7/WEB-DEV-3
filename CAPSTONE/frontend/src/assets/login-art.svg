@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" fill="none">
+  <rect width="420" height="220" rx="18" fill="#efeae1"/>
+  <circle cx="355" cy="52" r="46" fill="#9fbcae" opacity="0.55"/>
+  <circle cx="62" cy="175" r="38" fill="#cfa19a" opacity="0.55"/>
+  <!-- Laptop base -->
+  <rect x="78" y="46" width="210" height="124" rx="12" fill="#fcfaf7" stroke="#234d3e" stroke-width="2.5"/>
+  <rect x="92" y="60" width="182" height="22" rx="6" fill="#dce8e2"/>
+  <circle cx="105" cy="71" r="4" fill="#234d3e"/>
+  <rect x="116" y="68" width="76" height="6" rx="3" fill="#234d3e" opacity="0.7"/>
+  <!-- Milestone rows -->
+  <rect x="92" y="92" width="120" height="26" rx="8" fill="#f4efe7" stroke="#d6cfc4"/>
+  <circle cx="106" cy="105" r="6" fill="#234d3e"/>
+  <path d="M103 105l2 2 4-4" stroke="#fcfaf7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="120" y="102" width="74" height="6" rx="3" fill="#352f2a" opacity="0.65"/>
+  <rect x="92" y="126" width="155" height="26" rx="8" fill="#f4efe7" stroke="#d6cfc4"/>
+  <circle cx="106" cy="139" r="6" fill="#943d32"/>
+  <rect x="120" y="136" width="105" height="6" rx="3" fill="#352f2a" opacity="0.65"/>
+  <!-- Floating proposal badge -->
+  <rect x="242" y="76" width="126" height="64" rx="12" fill="#234d3e"/>
+  <text x="258" y="101" fill="#fcfaf7" font-family="sans-serif" font-size="11" font-weight="700">PROPOSAL ACCEPTED</text>
+  <text x="258" y="122" fill="#dce8e2" font-family="sans-serif" font-size="15" font-weight="800">$1,450 · 5d</text>
+  <!-- Desk line -->
+  <path d="M44 182h332" stroke="#234d3e" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
